@@ -13,7 +13,7 @@ on:
       dsh_commit:
         description: 已验收的 DSH 完整提交 SHA
         required: true
-        default: 9fbb8482a8df90b1a80510a186409f1add3c317d
+        default: 3af6839aa9ff37e83d31b0ba7b8fa5a2f731de08
         type: string
 
 permissions:
@@ -29,7 +29,7 @@ jobs:
     timeout-minutes: 30
     env:
       VERSION: ${{ inputs.version }}
-      DSH_COMMIT: ${{ inputs.dsh_commit || '9fbb8482a8df90b1a80510a186409f1add3c317d' }}
+      DSH_COMMIT: ${{ inputs.dsh_commit || '3af6839aa9ff37e83d31b0ba7b8fa5a2f731de08' }}
     steps:
       - name: Resolve release version
         env:
