@@ -190,6 +190,16 @@ jobs:
           OSS_PREFIX: ${{ secrets.OSS_PREFIX }}
           OSS_CLEANUP_OLD: "1"
         run: |
+          TASK_OSSUTIL_BINARY="$(command -v ossutil)"
+          export TASK_OSSUTIL_BINARY
+          ossutil() {
+            if [[ "${1:-}" == "cp" ]]; then
+              "$TASK_OSSUTIL_BINARY" "$@" --parallel=16
+            else
+              "$TASK_OSSUTIL_BINARY" "$@"
+            fi
+          }
+          export -f ossutil
           MONOREPO_ROOT="${{ github.workspace }}/monorepo"
           "${MONOREPO_ROOT}/Builder/scripts/upload_oss.sh" \
             "$archive_path" \
